@@ -1,0 +1,150 @@
+html {
+  font-family: Helvetica, Arial, sans-serif;
+  text-align: center;
+}
+
+body {
+  margin: 0;
+  padding: 10px;
+}
+
+main {
+  max-width: 420px;
+}
+
+h1 {
+  font-size: 24px;
+  margin: 16px 0 8px;
+}
+
+/* ---- Drive buttons ---- */
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+}
+
+.button {
+  user-select: none;
+  background-color: #46ff46;
+  border: none;
+  color: #555555;
+  font-size: 22px;
+  cursor: pointer;
+  width: 190px;
+  height: 90px;
+  border-radius: 5px;
+}
+
+.button2 {
+  background-color: #555555;
+  color: #46ff46;
+}
+
+.button:active, .arrow:active, .set-button:active {
+  opacity: 0.7;
+}
+
+/* ---- Compass slider ---- */
+#compassSlider {
+  width: 100%;
+  accent-color: #46ff46;
+}
+
+#compassValue {
+  font-size: 1.5em;
+  margin-top: 6px;
+}
+
+/* ---- Speed box + direction arrows ---- */
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-top: 20px;
+  gap: 10px;
+}
+
+.speed {
+  text-align: left;
+  font-size: 20px;
+}
+
+.speed-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+#speedInput {
+  width: 110px;
+  height: 36px;
+  font-size: 20px;
+  border: 2px solid #333333;
+  padding: 0 6px;
+}
+
+#speedInput.invalid {
+  border-color: #d00000;
+  background-color: #ffe5e5;
+}
+
+.set-button {
+  font-size: 18px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 5px;
+  background-color: #555555;
+  color: #46ff46;
+  cursor: pointer;
+}
+
+.warning {
+  color: #d00000;
+  font-size: 16px;
+  margin-top: 6px;
+  font-weight: bold;
+}
+
+.ok {
+  color: #1a8f1a;
+  font-size: 16px;
+  margin-top: 6px;
+}
+
+/* Arrow buttons drawn with clip-path */
+.arrows {
+  display: grid;
+  grid-template-columns: 90px 90px;
+  grid-template-rows: 110px 60px;
+  gap: 8px;
+}
+
+.arrow {
+  border: none;
+  background-color: #50008c;
+  color: white;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.north {
+  clip-path: polygon(50% 0, 100% 35%, 72% 35%, 72% 100%, 28% 100%, 28% 35%, 0 35%);
+  padding-top: 25px;
+}
+
+.south {
+  clip-path: polygon(28% 0, 72% 0, 72% 65%, 100% 65%, 50% 100%, 0 65%, 28% 65%);
+  padding-bottom: 25px;
+}
+
+.west {
+  clip-path: polygon(0 50%, 30% 0, 30% 22%, 100% 22%, 100% 78%, 30% 78%, 30% 100%);
+  padding-left: 18px;
+}
+
+.east {
+  clip-path: polygon(0 22%, 70% 22%, 70% 0, 100% 50%, 70% 100%, 70% 78%, 0 78%);
+  padding-right: 18px;
+}

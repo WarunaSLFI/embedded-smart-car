@@ -1,0 +1,49 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Wroom Wroom!</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="icon" href="favicon.ico">
+	<link rel="stylesheet" type="text/css" href="style.css">
+	<script src="script.js" defer></script>
+</head>
+<body>
+	<main>
+		<h1>Motor Control</h1>
+		<div class="container">
+			<button class="button" onclick="move(10)">FORWARDS<br>10cm</button>
+			<button class="button" onclick="move(50)">FORWARDS<br>50cm</button>
+			<button class="button button2" onclick="move(-10)">BACKWARDS<br>10cm</button>
+			<button class="button button2" onclick="move(-50)">BACKWARDS<br>50cm</button>
+		</div>
+
+		<h1>Compass Control</h1>
+		<!-- Relative turn -360..360 (steps of 5), sent when the slider is released -->
+		<input type="range" min="-360" max="360" step="5" id="compassSlider"
+			oninput="updateCompass(this.value)" onchange="sendCompassValue(this.value)" value="0"/>
+		<div id="compassValue">0°</div>
+
+		<div class="bottom">
+			<!-- Speed text box: checked in script.js before it is sent -->
+			<div class="speed">
+				<label for="speedInput">Speed (30-100 %):</label>
+				<div class="speed-row">
+					<input type="text" id="speedInput" inputmode="numeric" placeholder="e.g. 80">
+					<button class="set-button" onclick="sendSpeed()">Set</button>
+				</div>
+				<div id="speedWarning" class="warning" hidden>⚠ Enter a whole number 30-100</div>
+				<div id="speedOk" class="ok" hidden>✔ Speed set</div>
+			</div>
+
+			<!-- Face a compass direction -->
+			<div class="arrows">
+				<button class="arrow north" onclick="findDirection('North')">North</button>
+				<button class="arrow south" onclick="findDirection('South')">South</button>
+				<button class="arrow west" onclick="findDirection('West')">West</button>
+				<button class="arrow east" onclick="findDirection('East')">East</button>
+			</div>
+		</div>
+	</main>
+</body>
+</html>
